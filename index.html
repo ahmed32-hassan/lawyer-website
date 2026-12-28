@@ -175,7 +175,7 @@
                     </div>
 
                     <!-- نموذج إرسال رسالة -->
-                    <form class="contact-form">
+                    <form id="consultationForm" class="contact-form">
                         <input type="text" placeholder="الاسم بالكامل" required>
                         <input type="tel" placeholder="رقم الهاتف (واتساب)" required>
                         <select required>
@@ -200,7 +200,32 @@
             <p>جميع الحقوق محفوظة © 2026 | مكتب الأستاذ / [حسام السعدني ] للمحاماة والاستشارات القانونية</p>
         </div>
     </footer>
+    <script>
+  const form = document.getElementById("consultationForm");
+  const lawyerPhone = "201030035138";
 
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const inputs = form.querySelectorAll("input, select, textarea");
+      const name = (inputs[0]?.value || "").trim();
+      const phone = (inputs[1]?.value || "").trim();
+      const type = (inputs[2]?.value || "").trim();
+      const summary = (inputs[3]?.value || "").trim();
+
+      const message =
+        "طلب استشارة قانونية جديد\n" +
+        `الاسم: ${name}\n` +
+        `الهاتف/واتساب: ${phone}\n` +
+        `نوع الاستشارة: ${type}\n` +
+        `الملخص: ${summary}`;
+
+      const url = `https://wa.me/${lawyerPhone}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+</script>
 </body>
 
 </html>
